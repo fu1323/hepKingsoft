@@ -16,14 +16,17 @@ import java.security.cert.X509Certificate;
 import java.util.*;
 import java.util.Base64;
 /** 支持3种模式  1、普通模式 通过书id枚举二维码资源 2、普通模式通过书id枚举二维码资源  初次抓取完成后 再次尝试抓取第一次失败的资源 3、配置抓取模式,读取detailurl.txt,逐个根据文件里url下载资源
- *   配置抓取模式下 detailurl.txt格式:   https://abooks.hep.com.cn/resource/detail?   每行一个 放到项目目录下
+ *   配置抓取模式下 detailurl.txt格式:   https://abooks.hep.com.cn/resource/detail? 或 https://abooks.hep.com.cn/resource/detail?dirId=[xxx]&projectId=[xxx]&resourceId=[xxx]  每行一个 放到项目目录下
  *
  * */
 public class Main {
     private static boolean retry = false; /** 普通模式下, 初次抓取完成后,改成true 会再次尝试抓取第一次失败的资源 */
     private static boolean read_urlDetailTXT = true; /** 模式3: 配置抓取模式    默认false ,改成true:进入模式3:读取detailurl.txt,逐个根据文件里url下载资源 */
     /**  方法：
-     * 找  /api/v2/resource/info/byUser/[资源id]?projectId=javaxxxx 接口 把 [资源id]?projectId=javaxxxx 拼在https://abooks.hep.com.cn/resource/detail?resourceId=[资源id]&projectId=java[xxxx]
+     * 找  /api/v2/resource/info/byUser/[资源id]?projectId=javaxxxx 接口 把 [资源id]?projectId=javaxxxx 拼在https://abooks.hep.com.cn/resource/detail?resourceId=[资源id]&projectId=java[xxxx] 或 dirId=[xxx]&projectId=[xxx]&resourceId=[资源id]
+     *
+     *  常见书中二维码没有对应的 增值资源 需要借助抓包工具 配合本模式
+     *
      * */
     private static boolean headLess = false;    /** 改成false 可实时看到浏览器画面 */
     private static int start = 0;   /** 普通模式下 枚举资源id起始 */
